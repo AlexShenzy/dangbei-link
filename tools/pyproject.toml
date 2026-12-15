@@ -1,0 +1,8 @@
+[project]
+name = "dangbei-tools"
+version = "0.1.0"
+description = "Local protocol inspection tools for the Dangbei projector Home Assistant integration"
+requires-python = ">=3.11"
+dependencies = [
+    "aiohttp>=3.9",
+]

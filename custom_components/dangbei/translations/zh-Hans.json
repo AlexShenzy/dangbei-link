@@ -1,0 +1,102 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "DangbeiLink",
+        "description": "从下方列表选择发现的投影仪，或选择'手动输入'并填写 IP 地址。",
+        "data": {
+          "projector_select": "发现的投影仪",
+          "host": "主机 / IP 地址",
+          "port": "WebSocket 端口"
+        }
+      },
+      "confirm": {
+        "title": "设备已发现",
+        "description": "发现投影仪：\n\n{info}\n\n继续完成设置。"
+      },
+      "projector_confirm": {
+        "title": "发现投影仪",
+        "description": "通过 mDNS 发现当贝投影仪：\n\n{info}\n\n继续执行握手并完成设置。"
+      },
+      "setup": {
+        "title": "可选设置",
+        "description": "可选选择一个已接入 Home Assistant 的 ESPHome 设备用于远程开机（通过其 api.actions 广播 BLE 唤醒包）。",
+        "data": {
+          "bluetooth_mac": "投影仪 MAC（用于开机唤醒）",
+          "wol_esphome_device": "ESPHome 唤醒设备（可选）",
+          "wol_action_start": "开始广播的 action 名称",
+          "wol_action_stop": "停止广播的 action 名称",
+          "wol_mac_arg": "action 中接收 MAC 的变量名",
+          "wol_broadcast_duration": "广播持续时长（秒）",
+          "power_off_confirm": "关机时自动确认弹窗",
+          "power_off_confirm_delay": "关机确认延迟（秒）"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "无法连接投影仪 WebSocket，请检查 IP 并确认投影仪已开机。",
+      "host_required": "请输入投影仪 IP 地址，或从列表中选择发现的投影仪。"
+    },
+    "abort": {
+      "already_configured": "该投影仪已添加。",
+      "incomplete_device_info": "发现的设备缺少必要信息。",
+      "not_dangbei_device": "不是当贝设备。"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "DangbeiLink 选项",
+        "data": {
+          "bluetooth_mac": "投影仪 MAC（用于开机唤醒）",
+          "wol_esphome_device": "ESPHome 唤醒设备（可选）",
+          "wol_action_start": "开始广播的 action 名称",
+          "wol_action_stop": "停止广播的 action 名称",
+          "wol_mac_arg": "action 中接收 MAC 的变量名",
+          "wol_broadcast_duration": "广播持续时长（秒）",
+          "power_off_confirm": "关机时自动确认弹窗",
+          "power_off_confirm_delay": "关机确认延迟（秒）",
+          "status_poll_interval": "在线状态轮询间隔（秒）",
+          "device_id": "设备 ID（高级覆盖）",
+          "to_id": "toId（高级覆盖）",
+          "from_id": "fromId（高级覆盖）",
+          "msg_type": "消息类型（高级覆盖）"
+        }
+      }
+    }
+  },
+  "entity": {
+    "button": {
+      "up": { "name": "上" },
+      "down": { "name": "下" },
+      "left": { "name": "左" },
+      "right": { "name": "右" },
+      "ok": { "name": "确定" },
+      "back": { "name": "返回" },
+      "home": { "name": "主页" },
+      "menu": { "name": "菜单" },
+      "volume_up": { "name": "音量+" },
+      "volume_down": { "name": "音量-" },
+      "side_menu": { "name": "侧边栏" },
+      "find_remote": { "name": "找回遥控器" },
+      "screenshot": { "name": "请求截图" },
+      "auto_focus": { "name": "自动对焦" },
+      "launcher_mode_standard": { "name": "切换到标准模式" },
+      "launcher_mode_child": { "name": "切换到少儿模式" },
+      "launcher_mode_elder": { "name": "切换到长辈模式" },
+      "open_bilibili": { "name": "打开哔哩哔哩" },
+      "open_tencent_video": { "name": "打开腾讯视频" },
+      "power_off": { "name": "关机" }
+    },
+    "camera": {
+      "screenshot": { "name": "屏幕截图" }
+    },
+    "remote": {
+      "remote": { "name": "电源" }
+    },
+    "binary_sensor": {
+      "online": { "name": "在线" },
+      "esphome_online": { "name": "ESPHome 唤醒设备在线" }
+    }
+  }
+}

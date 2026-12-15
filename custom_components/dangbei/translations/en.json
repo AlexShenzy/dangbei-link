@@ -1,0 +1,102 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "DangbeiLink",
+        "description": "Select a discovered projector from the list, or choose 'Manual input' and enter the IP address below.",
+        "data": {
+          "projector_select": "Discovered projector",
+          "host": "Host / IP address",
+          "port": "WebSocket port"
+        }
+      },
+      "confirm": {
+        "title": "Device Discovered",
+        "description": "Found projector:\n\n{info}\n\nContinue to finish setup."
+      },
+      "projector_confirm": {
+        "title": "Projector Found",
+        "description": "Discovered a Dangbei projector via mDNS:\n\n{info}\n\nContinue to run handshake and finish setup."
+      },
+      "setup": {
+        "title": "Optional Settings",
+        "description": "Optionally select an ESPHome device already added to Home Assistant for remote power-on (it broadcasts a BLE wake packet via its api.actions).",
+        "data": {
+          "bluetooth_mac": "Projector MAC (used for wake-up)",
+          "wol_esphome_device": "ESPHome wake device (optional)",
+          "wol_action_start": "Action name to start broadcasting",
+          "wol_action_stop": "Action name to stop broadcasting",
+          "wol_mac_arg": "Variable name in the action that receives the MAC",
+          "wol_broadcast_duration": "Broadcast duration (seconds)",
+          "power_off_confirm": "Auto-confirm power-off dialog",
+          "power_off_confirm_delay": "Power-off confirm delay (seconds)"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Cannot reach projector WebSocket. Check the IP and that the projector is powered on.",
+      "host_required": "Please enter the projector IP address or select a discovered projector."
+    },
+    "abort": {
+      "already_configured": "This projector is already configured.",
+      "incomplete_device_info": "Discovered device is missing required information.",
+      "not_dangbei_device": "Not a Dangbei device."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "DangbeiLink Options",
+        "data": {
+          "bluetooth_mac": "Projector MAC (used for wake-up)",
+          "wol_esphome_device": "ESPHome wake device (optional)",
+          "wol_action_start": "Action name to start broadcasting",
+          "wol_action_stop": "Action name to stop broadcasting",
+          "wol_mac_arg": "Variable name in the action that receives the MAC",
+          "wol_broadcast_duration": "Broadcast duration (seconds)",
+          "power_off_confirm": "Auto-confirm power-off dialog",
+          "power_off_confirm_delay": "Power-off confirm delay (seconds)",
+          "status_poll_interval": "Online status poll interval (seconds)",
+          "device_id": "Device ID (advanced override)",
+          "to_id": "toId (advanced override)",
+          "from_id": "fromId (advanced override)",
+          "msg_type": "Message type (advanced override)"
+        }
+      }
+    }
+  },
+  "entity": {
+    "button": {
+      "up": { "name": "Up" },
+      "down": { "name": "Down" },
+      "left": { "name": "Left" },
+      "right": { "name": "Right" },
+      "ok": { "name": "OK" },
+      "back": { "name": "Back" },
+      "home": { "name": "Home" },
+      "menu": { "name": "Menu" },
+      "volume_up": { "name": "Volume Up" },
+      "volume_down": { "name": "Volume Down" },
+      "side_menu": { "name": "Side Menu" },
+      "find_remote": { "name": "Find Remote" },
+      "screenshot": { "name": "Request Screenshot" },
+      "auto_focus": { "name": "Auto Focus" },
+      "launcher_mode_standard": { "name": "Switch to Standard Mode" },
+      "launcher_mode_child": { "name": "Switch to Child Mode" },
+      "launcher_mode_elder": { "name": "Switch to Elder Mode" },
+      "open_bilibili": { "name": "Open Bilibili" },
+      "open_tencent_video": { "name": "Open Tencent Video" },
+      "power_off": { "name": "Power Off" }
+    },
+    "camera": {
+      "screenshot": { "name": "Screen Screenshot" }
+    },
+    "remote": {
+      "remote": { "name": "Power" }
+    },
+    "binary_sensor": {
+      "online": { "name": "Online" },
+      "esphome_online": { "name": "ESPHome Wake Online" }
+    }
+  }
+}
