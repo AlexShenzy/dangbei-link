@@ -5,7 +5,7 @@ from dataclasses import dataclass
 
 from homeassistant.const import Platform
 
-DOMAIN = "dangbei"
+DOMAIN = "dangbei_link"
 
 CONF_DEVICE_ID = "device_id"
 CONF_TO_ID = "to_id"

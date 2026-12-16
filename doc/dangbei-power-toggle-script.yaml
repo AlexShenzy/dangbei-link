@@ -1,0 +1,24 @@
+# 在“设置 → 自动化与场景 → 脚本 → 新建脚本 → YAML 编辑器”中粘贴。
+# 将 remote.your_projector_remote 替换为 DangbeiLink 创建的实际 remote.* 实体。
+# 保存后，在“开发者工具 → 状态”复制这个脚本生成的 script.* 实体 ID，
+# 并填回 universal-remote-card.yaml 中的 script.your_dangbei_power_toggle。
+alias: 当贝投影电源键
+description: 关机时唤醒；开机、开关状态确认中或状态未知时发送 power_off。
+mode: single
+sequence:
+  - choose:
+      - conditions:
+          - condition: state
+            entity_id: remote.your_projector_remote
+            state: "off"
+        sequence:
+          - action: remote.turn_on
+            target:
+              entity_id: remote.your_projector_remote
+    default:
+      # 使用按键命令，而非 remote.turn_off，保留集成的关机确认行为。
+      - action: remote.send_command
+        target:
+          entity_id: remote.your_projector_remote
+        data:
+          command: power_off

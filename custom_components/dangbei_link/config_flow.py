@@ -6,8 +6,6 @@ import logging
 from typing import Any
 
 import voluptuous as vol
-from zeroconf import ServiceStateChange
-
 from homeassistant.components import zeroconf
 from homeassistant.config_entries import ConfigEntry, ConfigFlow, OptionsFlow
 from homeassistant.const import CONF_HOST, CONF_PORT
@@ -15,6 +13,7 @@ from homeassistant.core import callback
 from homeassistant.data_entry_flow import FlowResult
 from homeassistant.helpers import selector
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
+from zeroconf import ServiceStateChange
 
 from .client import CannotDiscover, discover_device
 from .const import (
@@ -72,6 +71,7 @@ class DangbeiConfigFlow(ConfigFlow, domain=DOMAIN):
     async def _scan_projectors(self) -> list[dict[str, Any]]:
         """Actively scan the LAN for projectors via mDNS (_db_controller._tcp)."""
         import socket as _socket
+
         from zeroconf.asyncio import AsyncServiceBrowser, AsyncServiceInfo
 
         results: dict[str, dict[str, Any]] = {}
@@ -123,7 +123,7 @@ class DangbeiConfigFlow(ConfigFlow, domain=DOMAIN):
         # Signal.fire() is synchronous — handler must be a plain function.
         # Schedule async work via ensure_future so it runs on the event loop.
         def on_service_change(
-            zeroconf: Any,  # noqa: ARG001
+            zeroconf: Any,
             service_type: str,
             name: str,
             state_change: ServiceStateChange,
@@ -187,7 +187,7 @@ class DangbeiConfigFlow(ConfigFlow, domain=DOMAIN):
                 except CannotDiscover as err:
                     _LOGGER.info("Dangbei 112 discovery failed for %s:%s: %s", host, port, err)
                     errors["base"] = "cannot_connect"
-                except Exception as err:  # noqa: BLE001
+                except Exception:
                     _LOGGER.exception("Unexpected error during Dangbei discovery")
                     errors["base"] = "cannot_connect"
 
@@ -488,7 +488,7 @@ class DangbeiConfigFlow(ConfigFlow, domain=DOMAIN):
                     "112 handshake failed after mDNS discovery for %s: %s", host, err
                 )
                 # Continue with mDNS-only info (no bluetoothMac)
-            except Exception:  # noqa: BLE001
+            except Exception:
                 _LOGGER.exception(
                     "Unexpected error during 112 handshake for %s", host
                 )

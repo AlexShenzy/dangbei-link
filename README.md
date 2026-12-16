@@ -49,11 +49,11 @@ Home Assistant 自定义集成，通过局域网 WebSocket 直连当贝投影仪
 
 ### 手动安装
 
-把仓库中的 [`custom_components/dangbei`](./custom_components/dangbei) 整个目录复制到 Home Assistant 的 `config/custom_components/` 下：
+把仓库中的 [`custom_components/dangbei_link`](./custom_components/dangbei_link) 整个目录复制到 Home Assistant 的 `config/custom_components/` 下：
 
 ```text
 config/custom_components/
-└── dangbei/
+└── dangbei_link/
     ├── __init__.py
     ├── binary_sensor.py
     ├── brand/
@@ -118,7 +118,13 @@ config/custom_components/
 
 方向键、菜单键、音量键、侧边栏、找回遥控器、自动对焦、桌面模式、应用快开和截图请求都会暴露为独立的 `button.*` 实体，可以直接加到卡片中。
 
-`camera.<projector>_screen_screenshot` 是按需截图实体：在仪表盘加入该实体后，HA 每次请求画面时会向投影仪发送 `Tool/111` 并显示返回的 JPEG。当前已验证的协议会让投影仪将图片临时上传到当贝云后返回 URL，因此图片下载不是纯局域网；请仅在你接受这一行为时使用截图实体。
+`camera.<projector>_screen_screenshot` 是按需截图实体：在仪表盘加入该实体后，HA 每次请求画面时会向投影仪发送 `Tool/111` 并显示返回的 JPEG。投影仪关机且 WebSocket 已断开时，Camera 会显示为不可用且不发起截图请求；设备恢复后会随在线状态轮询自动恢复可用。当前已验证的协议会让投影仪将图片临时上传到当贝云后返回 URL，因此图片下载不是纯局域网；请仅在你接受这一行为时使用截图实体。
+
+### 可视化遥控器
+
+推荐通过 HACS 安装 [Universal Remote Card](https://github.com/Nerwyn/universal-remote-card)，选择 `Generic Remote` 平台并绑定本集成创建的 `remote.*` 实体。它支持圆形方向盘、方向键长按连发和自定义快捷按钮，适合本集成的遥控命令模型。
+
+可直接使用示例：[doc/universal-remote-card.yaml](./doc/universal-remote-card.yaml)。卡片的 `remote_id` 必须填写本集成创建的唯一 `remote.*` 实体（不是 `button.*`）；该实体的 `remote.send_command` 可接收下文列出的全部命令。粘贴前把示例中的 `remote.your_projector_remote` 与 `camera.your_projector_screen_screenshot` 替换为实际实体 ID，并按 [doc/dangbei-power-toggle-script.yaml](./doc/dangbei-power-toggle-script.yaml) 创建电源脚本、回填脚本的 `script.*` 实体 ID。此后电源键轻点时在关机状态开机、其他状态执行 `power_off`；长按始终执行 `remote.turn_off`。
 
 ### 自动化发送按键
 
@@ -313,7 +319,7 @@ python3 tools/dangbei_probe.py --host 192.168.0.201 absolute-volume --level 35 -
 - 问题反馈：请通过 GitHub Issues 提交
 - 贡献说明：见 [CONTRIBUTING.md](./CONTRIBUTING.md)
 - 基础校验：仓库内置 `hassfest`、HACS 校验和轻量静态检查 workflow
-- 本地 HA 语法检查：`python3 -m compileall custom_components/dangbei`
+- 本地 HA 语法检查：`python3 -m compileall custom_components/dangbei_link`
 
 ## 已测试机型
 

@@ -154,10 +154,7 @@ class EspHomeWakeController:
         )
 
     async def _async_stop_after(self, delay: float) -> None:
-        try:
-            await asyncio.sleep(delay)
-        except asyncio.CancelledError:
-            raise
+        await asyncio.sleep(delay)
         try:
             await self._call_action(self._stop_action, {})
         except EspHomeWakeError as err:
