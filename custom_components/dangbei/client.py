@@ -51,7 +51,7 @@ async def discover_device(
             session.ws_connect(url, heartbeat=None),
             timeout=DISCOVER_TIMEOUT,
         )
-    except (aiohttp.ClientError, asyncio.TimeoutError, OSError) as err:
+    except (TimeoutError, aiohttp.ClientError, OSError) as err:
         raise CannotDiscover(f"Cannot connect to {url}: {err}") from err
 
     try:
@@ -88,8 +88,8 @@ async def discover_device(
     finally:
         try:
             await ws.close()
-        except Exception:  # noqa: BLE001
-            pass
+        except Exception:
+            _LOGGER.debug("Ignoring error while closing discovery websocket", exc_info=True)
 
     # Response structure: {"data": {"deviceInfo": {HardDeviceModel fields}}}
     # or sometimes {"sn":"","data":{"deviceInfo":{...}},"type":...}
@@ -180,6 +180,11 @@ class DangbeiClient:
             await self._ws.close()
         self._ws = None
 
+    async def async_disconnect(self) -> None:
+        """Close the active WebSocket while allowing a later reconnect."""
+        async with self._send_lock:
+            await self._reset_connection()
+
     def _build_payload(self, spec: CommandSpec) -> dict[str, Any]:
         return {
             "sn": "",
@@ -207,7 +212,7 @@ class DangbeiClient:
             try:
                 await self.async_connect()
                 return
-            except (aiohttp.ClientError, asyncio.TimeoutError, OSError) as err:
+            except (TimeoutError, aiohttp.ClientError, OSError) as err:
                 if attempt >= 3:
                     raise
                 _LOGGER.warning(
@@ -231,7 +236,7 @@ class DangbeiClient:
         payload = self._build_payload(spec)
         try:
             await asyncio.wait_for(self._ws.send_json(payload), timeout=SEND_TIMEOUT)
-        except (aiohttp.ClientError, asyncio.TimeoutError, ConnectionResetError) as err:
+        except (TimeoutError, aiohttp.ClientError, ConnectionResetError) as err:
             _LOGGER.warning("Send failed (%s); reconnecting and retrying once", err)
             await self._reset_connection()
             await self._ensure_connected()
@@ -248,8 +253,8 @@ class DangbeiClient:
         if self._ws is not None and not self._ws.closed:
             try:
                 await self._ws.close()
-            except Exception:  # noqa: BLE001
-                pass
+            except Exception:
+                _LOGGER.debug("Ignoring error while resetting websocket", exc_info=True)
         self._ws = None
 
     async def async_send_command(self, command: str) -> None:
@@ -350,10 +355,10 @@ class DangbeiClient:
                 self._session.ws_connect(self.url, heartbeat=None),
                 timeout=timeout,
             )
-        except (aiohttp.ClientError, asyncio.TimeoutError, OSError):
+        except (TimeoutError, aiohttp.ClientError, OSError):
             return False
         try:
             await ws.close()
-        except Exception:  # noqa: BLE001
-            pass
+        except Exception:
+            _LOGGER.debug("Ignoring error while closing probe websocket", exc_info=True)
         return True

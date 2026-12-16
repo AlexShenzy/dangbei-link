@@ -83,6 +83,12 @@ class ProjectorPowerCoordinator(DataUpdateCoordinator[bool]):
 
     async def _async_update_actual_state(self) -> bool:
         actual_state = await self._client.async_probe_alive()
+        if not actual_state:
+            # A projector power-off can leave a TCP connection looking open
+            # locally until its next write. Close it once the port probe has
+            # confirmed the projector is unavailable so dependent entities can
+            # reliably reflect the disconnected state.
+            await self._client.async_disconnect()
         self._reconcile_pending_target(actual_state)
         return actual_state
 
@@ -112,8 +118,6 @@ class ProjectorPowerCoordinator(DataUpdateCoordinator[bool]):
                 self._pending_target = None
                 self._pending_matches = 0
                 self.async_update_listeners()
-        except asyncio.CancelledError:
-            raise
         finally:
             if self._confirmation_task is current_task:
                 self._confirmation_task = None
