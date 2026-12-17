@@ -14,7 +14,7 @@ from homeassistant.helpers.update_coordinator import CoordinatorEntity
 
 from . import DangbeiRuntimeData
 from .client import DangbeiClient
-from .const import CMD_POWER_OFF, COMMANDS, CONF_MAC, DOMAIN
+from .const import CMD_OK, CMD_POWER, COMMANDS, CONF_MAC, DOMAIN
 from .device_info import projector_device_info
 from .wake import EspHomeWakeController, EspHomeWakeError
 
@@ -72,7 +72,10 @@ class DangbeiRemote(CoordinatorEntity[bool], RemoteEntity):
 
     async def async_turn_off(self, **kwargs: Any) -> None:
         """Send the projector power-off command and enter a fast confirm window."""
-        await self._client.async_send_command(CMD_POWER_OFF)
+        await self._client.async_send_command(CMD_POWER)
+        if self._client._power_off_confirm:
+            await asyncio.sleep(self._client._power_off_confirm_delay)
+            await self._client.async_send_command(CMD_OK)
         await self._power_coordinator.async_begin_transition(False)
 
     async def async_send_command(
@@ -95,7 +98,7 @@ class DangbeiRemote(CoordinatorEntity[bool], RemoteEntity):
                         f"Valid: {sorted(COMMANDS)}"
                     )
                 await self._client.async_send_command(cmd)
-                saw_power_off = saw_power_off or cmd == CMD_POWER_OFF
+                saw_power_off = saw_power_off or cmd == CMD_POWER
                 if hold_secs:
                     await asyncio.sleep(hold_secs)
                 if delay_secs and index < len(commands) - 1:
