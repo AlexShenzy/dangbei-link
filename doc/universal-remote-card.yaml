@@ -6,24 +6,24 @@
 # 另请按 doc/dangbei-power-toggle-script.yaml 创建电源切换脚本，并将下面的
 # script.your_dangbei_power_toggle 换成该脚本实际生成的 script.* 实体 ID。
 # 在仪表盘的“手动卡片”编辑器粘贴本文件内容。
-
 type: vertical-stack
 cards:
-  # 截图为按需获取；每次显示 / 刷新图片时会请求投影仪新画面。
-  - type: picture-entity
-    entity: camera.your_projector_screen_screenshot
-    name: 投影画面
+  - show_state: false
     show_name: true
-    show_state: false
     camera_view: auto
-
+    fit_mode: cover
+    type: picture-entity
+    entity: camera.your_projector_remote
+    name: 投影画面
+    camera_image: camera.your_projector_remote
   - type: custom:universal-remote-card
     title: 当贝投影遥控器
     platform: Generic Remote
     remote_id: remote.your_projector_remote
     rows:
       - - power
-        - home
+        - side_menu
+      - - home
         - menu
         - back
       - - open_tencent_video
@@ -37,9 +37,8 @@ cards:
       - - launcher_mode_standard
         - launcher_mode_child
         - launcher_mode_elder
-
     custom_actions:
-      # 状态分流由 HA 脚本完成：关机时唤醒，其他状态发送 power_off。
+      # 电源状态分流由 HA 脚本完成：关机时唤醒，其他状态发送 power。
       - type: button
         name: power
         label: 电源
@@ -48,14 +47,20 @@ cards:
           action: perform-action
           perform_action: script.turn_on
           target:
-            entity_id: script.your_dangbei_power_toggle
-        # 长按始终走遥控器的标准关机接口。
+            entity_id: script.dangbei_power_toggle
+        # 长按走直接关机接口。
         hold_action:
           action: perform-action
           perform_action: remote.turn_off
           target:
             entity_id: remote.your_projector_remote
-
+      - type: button
+        name: side_menu
+        label: 侧边键
+        tap_action:
+          action: key
+          key: side_menu
+        icon: mdi:arrow-collapse-left
       # Generic Remote 默认的中心键为 center；DangbeiLink 使用 ok，故显式映射。
       - type: circlepad
         name: circlepad
@@ -90,7 +95,6 @@ cards:
             key: right
           hold_action:
             action: repeat
-
       - type: button
         name: open_tencent_video
         label: 腾讯视频
@@ -147,7 +151,6 @@ cards:
         tap_action:
           action: key
           key: launcher_mode_elder
-
     styles: |-
       :host {
         max-width: 520px;

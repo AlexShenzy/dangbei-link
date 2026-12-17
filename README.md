@@ -126,6 +126,10 @@ config/custom_components/
 
 可直接使用示例：[doc/universal-remote-card.yaml](./doc/universal-remote-card.yaml)。卡片的 `remote_id` 必须填写本集成创建的唯一 `remote.*` 实体（不是 `button.*`）；该实体的 `remote.send_command` 可接收下文列出的全部命令。粘贴前把示例中的 `remote.your_projector_remote` 与 `camera.your_projector_screen_screenshot` 替换为实际实体 ID，并按 [doc/dangbei-power-toggle-script.yaml](./doc/dangbei-power-toggle-script.yaml) 创建电源脚本、回填脚本的 `script.*` 实体 ID。此后电源键轻点时在关机状态开机、其他状态执行 `power_off`；长按始终执行 `remote.turn_off`。
 
+配置完成后的示例效果：
+
+![当贝投影遥控器卡片效果](./doc/image/universal-remote-card.png)
+
 ### 自动化发送按键
 
 ```yaml

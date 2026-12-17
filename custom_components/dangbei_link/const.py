@@ -73,7 +73,7 @@ CMD_HOME = "home"
 CMD_MENU = "menu"
 CMD_VOLUME_UP = "volume_up"
 CMD_VOLUME_DOWN = "volume_down"
-CMD_POWER_OFF = "power_off"
+CMD_POWER = "power"
 CMD_SIDE_MENU = "side_menu"
 CMD_FIND_REMOTE = "find_remote"
 CMD_SCREENSHOT = "screenshot"
@@ -95,7 +95,7 @@ COMMANDS: dict[str, CommandSpec] = {
     CMD_MENU: CommandSpec("8"),
     CMD_VOLUME_UP: CommandSpec("9"),
     CMD_VOLUME_DOWN: CommandSpec("10"),
-    CMD_POWER_OFF: CommandSpec("11"),
+    CMD_POWER: CommandSpec("11"),
     CMD_SIDE_MENU: CommandSpec("12"),
     CMD_FIND_REMOTE: CommandSpec("101", command_type="Tool"),
     # Screenshot, focus, launcher-mode, and app-start commands are not normal
@@ -137,7 +137,7 @@ BUTTON_COMMANDS: tuple[str, ...] = (
     CMD_LAUNCHER_MODE_ELDER,
     CMD_OPEN_BILIBILI,
     CMD_OPEN_TENCENT_VIDEO,
-    CMD_POWER_OFF,
+    CMD_POWER,
 )
 
 COMMAND_ICONS: dict[str, str] = {
@@ -160,7 +160,7 @@ COMMAND_ICONS: dict[str, str] = {
     CMD_LAUNCHER_MODE_ELDER: "mdi:account-group",
     CMD_OPEN_BILIBILI: "mdi:television-play",
     CMD_OPEN_TENCENT_VIDEO: "mdi:television-play",
-    CMD_POWER_OFF: "mdi:power",
+    CMD_POWER: "mdi:power",
 }
 
 PLATFORMS: list[Platform] = [

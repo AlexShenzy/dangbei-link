@@ -9,8 +9,6 @@ from typing import Any
 import aiohttp
 
 from .const import (
-    CMD_OK,
-    CMD_POWER_OFF,
     CMD_SCREENSHOT,
     COMMAND_FROM,
     COMMANDS,
@@ -272,10 +270,6 @@ class DangbeiClient:
             return
 
         await self._send_spec(spec)
-
-        if command == CMD_POWER_OFF and self._power_off_confirm:
-            await asyncio.sleep(self._power_off_confirm_delay)
-            await self._send_spec(COMMANDS[CMD_OK])
 
     async def async_screenshot_url(self) -> str:
         """Request a screenshot and return the temporary JPEG URL.
